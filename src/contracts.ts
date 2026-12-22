@@ -47,6 +47,7 @@ export type ObservationSnapshot = {
   readonly availableActions: readonly ActionSpec[];
 };
 
+/** Proposal construction type for trusted callers; execution requires JSON text. */
 export type ActionProposal = {
   readonly actionId: ActionId;
   readonly arguments: JsonObject;
@@ -57,7 +58,8 @@ export type ActionResult = {
   readonly success: true;
   readonly message: string;
 } | {
-  readonly actionId: ActionId;
+  /** Null when a rejected input has no recoverable action ID in its parsed envelope. */
+  readonly actionId: ActionId | null;
   readonly success: false;
   readonly error: {
     readonly code: string;
@@ -73,6 +75,6 @@ export interface CognitionProvider {
 export interface World {
   /** Produces a detached snapshot of the current observable state. */
   observe(): ObservationSnapshot;
-  /** The world must independently validate current availability and arguments before effects. */
-  execute(proposal: ActionProposal): ActionResult;
+  /** Takes a primitive JSON string; validates parsed data and current availability before effects. */
+  execute(proposalJson: string): ActionResult;
 }

@@ -13,15 +13,31 @@ A strict TypeScript ESM project with one status function, a CLI that prints the 
 - `World.execute(proposal)` owns validation and outcomes. A result carries the action ID and either `success: true` with a message, or `success: false` with a structured error code and message. A proposal is not evidence that an action happened.
 - `ActionSpec.parameters` declares each parameter's JSON kind and requiredness. Scalar parameters can constrain allowed values; array/object kinds carry no nested schema in 1B. Pino's manifest and current-action listing inspired this split. Inlining the available specs, the field names, and the result shape are local choices; this is not Pino's wire protocol.
 
-**Trust boundary:** `JsonValue` describes JSON shape in TypeScript; it does not prove plain data, finite numbers, or absence of cycles and other non-JSON values. External payloads begin as `unknown`. A future boundary must parse and validate shapes before treating them as proposals, and the world must re-check current action availability, argument rules, and state preconditions before effects. Neither runtime validation nor action execution is implemented in 1B.
+**Trust boundary:** `JsonValue` describes JSON shape in TypeScript; it does not prove plain data, finite numbers, or absence of cycles and other non-JSON values. Values decoded from external JSON start as `unknown`. 1B established the types; 1D validates action text internally before effects.
 
 ## Implemented in 1C: deterministic in-memory world
 
-[`createInMemoryWorld()`](../src/in-memory-world.ts) is a headless, transport-independent `World`. Quiet Hollow (`quiet-hollow`) contains Wren (`bird-1`) and three locations: Nest, Pond and Library. The default is Nest at tick zero. An optional seed supplies a known location ID and a non-negative safe integer tick. Creating a fresh instance with the same seed is the explicit test reset; no call automatically resets or advances time.
+[`createInMemoryWorld()`](../src/in-memory-world.ts) is a headless, transport-independent `World`. Quiet Hollow (`quiet-hollow`) contains Wren (`bird-1`) and three locations: Nest, Pond and Library. The default is Nest at tick zero. An optional seed supplies a known location ID and a non-negative safe integer tick. Creating a fresh instance with the same seed is the explicit test reset; observing never resets or advances time.
 
 - World data is private per instance. `observe()` returns detached identities, tick, current location ID, the location list, current nearby objects, and action specs. All observable data is JSON-compatible. Read-only types express the caller contract; the deep copy enforces isolation even when a caller mutates an observation at runtime.
 - `move` advertises every destination other than the current location. `wait` has no arguments. `inspect` is available only where there are objects and advertises only the local object IDs. Nest contains a straw bundle; Pond contains a smooth stone; Library is empty.
-- `execute()` always returns `not_implemented` with the requested action ID, without changing state or touching the proposal's arguments. No action dispatcher, runtime action validation, cognition, or ticking behavior ships in 1C.
+- In 1C requests returned `not_implemented` without effects. The environment and observation shape are unchanged in 1D.
+
+## Implemented in 1D: validated manual action execution
+
+`World.execute(proposalJson: string)` is the only public mutation entry point. It checks for a primitive string before parsing; no raw object is inspected, coerced, or serialized. It calls `JSON.parse` without a reviver and validates the decoded `unknown`. The envelope must be a JSON object with exactly its own `actionId` (a nonblank string, matched as-is) and `arguments` keys. Arguments must be a JSON object with the action's exact own keys and primitive string targets. Prototype-related keys cannot supply required fields. Duplicate keys follow `JSON.parse`: the last value wins and only the resulting object is validated.
+
+`ActionProposal` remains a construction type for trusted callers, who may explicitly serialize their own values. Do not `JSON.stringify` arbitrary incoming objects: it can run caller code. Future external cognition responses should enter as serialized JSON text. No external provider or transport is implemented here.
+
+| Action | Validation against current state | Effect on success |
+| --- | --- | --- |
+| `move` | Exactly `locationId`; must identify an existing location other than the current one | Move Wren to the named place |
+| `wait` | Empty arguments | No location change |
+| `inspect` | Exactly `objectId`; action must be offered and object must be nearby | Report the object's stored name and description; no location or object change |
+
+Each success advances the tick once. The request is checked against authoritative state, not the caller's last observation. Preparation has no effects; one assignment commits location and tick after all validation. If the tick is already `Number.MAX_SAFE_INTEGER`, observations advertise no actions and an otherwise valid request returns `tick_overflow`. All failures leave the world and caller proposal unchanged. Observations and results expose no authoritative mutable references.
+
+Failures carry a stable `error.code` and a human-readable message. A failure's `actionId` is the supplied nonblank string when recoverable from a parsed object, or `null` for non-string input, malformed JSON, a non-object envelope or a malformed ID. Successful results retain the original string-ID shape. The codes are `invalid_proposal`, `unknown_action`, `invalid_arguments`, `unknown_destination`, `destination_unavailable`, `action_unavailable`, `unknown_object`, `object_not_nearby`, and `tick_overflow`. Shape and ID checks precede argument checks; availability and target checks precede tick capacity. No action loop, provider, or calls to a model are required.
 
 ## Design direction only
 

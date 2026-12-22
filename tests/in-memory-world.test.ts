@@ -24,27 +24,14 @@ test('starts one bird in the nest at tick zero with a stable world and visible o
   deepStrictEqual(snapshot.availableActions.map(({ id }) => id), ['move', 'wait', 'inspect']);
 });
 
-test('returns an explicit failure for advertised and unknown actions without changing state', () => {
+test('waiting at the pond advances only the tick, without mutating the caller proposal', () => {
   const world = createInMemoryWorld({ locationId: 'pond', tick: 7 });
   const before = world.observe();
-  strictEqual(before.state.locationId, 'pond');
-  strictEqual(before.state.tick, 7);
-  const proposals: readonly ActionProposal[] = [
-    { actionId: 'move', arguments: { locationId: 'nest' } },
-    { actionId: 'wait', arguments: {} },
-    { actionId: 'inspect', arguments: { objectId: 'smooth-stone' } },
-    { actionId: 'unknown', arguments: { nested: [1, { enabled: false }] } },
-  ];
-  for (const proposal of proposals) {
-    const requestBefore = structuredClone(proposal);
-    deepStrictEqual(world.execute(proposal), {
-      actionId: proposal.actionId,
-      success: false,
-      error: { code: 'not_implemented', message: 'Action execution is not implemented.' },
-    });
-    deepStrictEqual(world.observe(), before);
-    deepStrictEqual(proposal, requestBefore);
-  }
+  const proposal: ActionProposal = Object.freeze({ actionId: 'wait', arguments: Object.freeze({}) });
+
+  deepStrictEqual(world.execute(JSON.stringify(proposal)), { actionId: 'wait', success: true, message: 'Waited at Pond.' });
+  deepStrictEqual(world.observe(), { ...before, state: { ...before.state, tick: 8 } });
+  deepStrictEqual(proposal, { actionId: 'wait', arguments: {} });
 });
 
 test('selects location-specific actions and targets from injected starting conditions', () => {
@@ -82,11 +69,12 @@ test('rejects invalid seeds and canonicalizes zero for JSON observations', () =>
   strictEqual(createInMemoryWorld({ tick: -0 }).observe().state.tick, 0);
 });
 
-test('each location observation and unsupported result round-trip as JSON', () => {
+test('each location observation and successful and failed results round-trip as JSON', () => {
   for (const locationId of ['nest', 'pond', 'library'] as const) {
     const world = createInMemoryWorld({ locationId, tick: 2 });
     const messages: readonly JsonValue[] = [
-      world.observe(), world.execute({ actionId: 'wait', arguments: {} }),
+      world.observe(), world.execute('{"actionId":"wait","arguments":{}}'),
+      world.execute('{"actionId":"unknown","arguments":{}}'), world.execute('null'),
     ];
     for (const message of messages) {
       const decoded: unknown = JSON.parse(JSON.stringify(message));

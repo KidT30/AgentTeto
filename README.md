@@ -1,10 +1,10 @@
 # Autonomous Life Framework
 
-Version `0.1.0`. Milestone **1C: observable in-memory world**. The project has one bird and three locations in a deterministic, headless world. The CLI still reports its initialized status and exits.
+Version `0.1.0`. Milestone **1D: validated action execution**. Quiet Hollow is a deterministic, headless world with one bird, three locations, and three manually invoked actions. The CLI still reports its initialized status and exits.
 
 ## Requirements
 
-The engine ranges are `^24.12.0 || ^26.0.0`. The 1B compatibility matrix tested exact Node releases `24.12.0`, `26.0.0`, and `26.12.1` with npm. 1C reran the gates on `26.12.1`; the other versions were not rerun. Node `24.2.0` failed because `import.meta.main` was false for the directly executed TypeScript entry. Git is only needed for version control. The initial dependency install can use the npm registry; all project commands run without credentials or network services once dependencies are installed.
+The engine ranges are `^24.12.0 || ^26.0.0`. The 1B compatibility matrix tested exact Node releases `24.12.0`, `26.0.0`, and `26.12.1` with npm. 1C and 1D reran the gates on `26.12.1` only. Node `24.2.0` failed because `import.meta.main` was false for the directly executed TypeScript entry. Git is only needed for version control. The initial dependency install can use the npm registry; all project commands run without credentials or network services once dependencies are installed.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -25,4 +25,14 @@ Version: 0.1.0
 Status: Initialized
 ```
 
-Use [`createInMemoryWorld()`](src/in-memory-world.ts) to call `observe()` in process. By default Wren is in the Nest at tick zero. An optional seed supplies `locationId` and `tick`; to reset a test, create a fresh instance. Action metadata is visible, but all execution requests return `not_implemented`. There is no cognition provider, persistent data, scheduler, or viewer. No `.env` is needed. See [progress](docs/PROGRESS.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), and [Pino references](docs/REFERENCES.md).
+## Use the world in process
+
+Use [`createInMemoryWorld()`](src/in-memory-world.ts) to call `observe()` and manually execute a primitive JSON string, for example `world.execute('{"actionId":"wait","arguments":{}}')`. Wren starts in the Nest at tick zero unless a seed provides another location or tick. To reset a test, create a fresh instance.
+
+| Action ID | `arguments` | Result on success |
+| --- | --- | --- |
+| `move` | `{ locationId: 'pond' }` (a different known location) | Moves Wren |
+| `wait` | `{}` | Stays in place |
+| `inspect` | `{ objectId: 'straw-bundle' }` (a nearby object) | Reports a stored description without moving |
+
+Successful actions advance the tick once. Invalid, stale or overflowed requests return a structured failure without changing the world. The world does not convert or serialize live inputs. Trusted callers may `JSON.stringify` their own `ActionProposal`; external replies should enter as JSON text and are validated again by the world. Duplicate keys follow `JSON.parse`: the last value wins and is the value that gets validated. There is no cognition provider, automatic execution, persistent data, scheduler, or viewer. No `.env` is needed. See [progress](docs/PROGRESS.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), and [Pino references](docs/REFERENCES.md).

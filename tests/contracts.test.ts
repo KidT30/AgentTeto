@@ -54,6 +54,9 @@ if (false) {
   snapshot.availableActions.push(action);
   // @ts-expect-error — a failure requires structured error information.
   const missingError: ActionResult = { actionId, success: false };
+  const typedWorld: World = { observe: () => snapshot, execute: () => success };
+  // @ts-expect-error — the mutation entry point requires serialized text, not a live proposal.
+  typedWorld.execute(proposal);
 }
 
 test('world and cognition contract messages round-trip without losing fields', () => {
@@ -66,12 +69,19 @@ test('world and cognition contract messages round-trip without losing fields', (
   }
 });
 
-test('typed fixtures pass a proposal from cognition to the world without a runtime dependency', async () => {
-  const world: World = { observe: () => snapshot, execute: () => success };
+test('typed fixtures serialize a trusted proposal for the world without a runtime dependency', async () => {
+  const world: World = {
+    observe: () => snapshot,
+    execute: (proposalJson) => {
+      const decoded: unknown = JSON.parse(proposalJson);
+      deepStrictEqual(decoded, proposal);
+      return success;
+    },
+  };
   const provider: CognitionProvider = { propose: async () => proposal };
 
   const decision = await provider.propose(world.observe());
   deepStrictEqual(decision, proposal);
   if (decision === null) throw new Error('Fixture proposal missing');
-  deepStrictEqual(world.execute(decision), success);
+  deepStrictEqual(world.execute(JSON.stringify(decision)), success);
 });

@@ -1,0 +1,655 @@
+Accepted 1C regression baseline (main at 657e1eb6df3eab79ff5f38fcff41c4e56680ebdc)
+$ npm test
+npm notice run autonomous-life@0.1.0 test
+npm notice run node --test "tests/**/*.test.ts"
+✔ world and cognition contract messages round-trip without losing fields (0.945221ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.111089ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (1.03813ms)
+✔ returns an explicit failure for advertised and unknown actions without changing state (0.349347ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.161528ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.661754ms)
+✔ each location observation and unsupported result round-trip as JSON (0.285738ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.207918ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.202338ms)
+✔ reports the initialized project name, version and status (1.508056ms)
+✔ running the entry point prints the expected banner and exits (27.605194ms)
+✔ importing the entry point is silent and exits (24.439943ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.02207
+Exit: 0
+
+1D test-first gate 1 (before the runtime boundary and wait)
+$ node --test --test-name-pattern='waiting at the pond|rejects malformed proposal' tests/action-execution.test.ts tests/in-memory-world.test.ts
+✖ rejects malformed proposal envelopes without changing a non-default world (0.979151ms)
+✖ waiting at the pond advances only the tick, without mutating the caller proposal (1.827413ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.804798
+
+✖ failing tests:
+
+test at tests/action-execution.test.ts:16:1
+✖ rejects malformed proposal envelopes without changing a non-default world (0.979151ms)
+  TypeError [Error]: Cannot read properties of null (reading 'actionId')
+      at Object.execute (file:///home/teo/Documents/AgentTeto/autonomous-life/src/in-memory-world.ts:69:28)
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:8:24)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:22:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/in-memory-world.test.ts:27:1
+✖ waiting at the pond advances only the tick, without mutating the caller proposal (1.827413ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      actionId: 'wait',
+  +   error: {
+  +     code: 'not_implemented',
+  +     message: 'Action execution is not implemented.'
+  +   },
+  +   success: false
+  -   message: 'Waited at Pond.',
+  -   success: true
+    }
+
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/in-memory-world.test.ts:32:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { actionId: 'wait', success: false, error: { code: 'not_implemented', message: 'Action execution is not implemented.' } },
+    expected: { actionId: 'wait', success: true, message: 'Waited at Pond.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Exit: 1 (expected)
+
+1D test-first gate 2 (before move and inspect)
+$ node --test --test-name-pattern='moving changes|inspecting reports' tests/action-execution.test.ts
+✖ moving changes the location and tick exactly once and refreshes the offerings (2.435028ms)
+✖ inspecting reports the authoritative description and advances only the tick (0.412547ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.674102
+
+✖ failing tests:
+
+test at tests/action-execution.test.ts:67:1
+✖ moving changes the location and tick exactly once and refreshes the offerings (2.435028ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      actionId: 'move',
+  +   error: {
+  +     code: 'not_implemented',
+  +     message: 'Action execution is not implemented.'
+  +   },
+  +   success: false
+  -   message: 'Moved to Pond.',
+  -   success: true
+    }
+
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:70:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { actionId: 'move', success: false, error: { code: 'not_implemented', message: 'Action execution is not implemented.' } },
+    expected: { actionId: 'move', success: true, message: 'Moved to Pond.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/action-execution.test.ts:86:1
+✖ inspecting reports the authoritative description and advances only the tick (0.412547ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      actionId: 'inspect',
+  +   error: {
+  +     code: 'not_implemented',
+  +     message: 'Action execution is not implemented.'
+  +   },
+  +   success: false
+  -   message: 'Inspected Smooth stone: A round stone sits at the waterline.',
+  -   success: true
+    }
+
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:89:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { actionId: 'inspect', success: false, error: { code: 'not_implemented', message: 'Action execution is not implemented.' } },
+    expected: { actionId: 'inspect', success: true, message: 'Inspected Smooth stone: A round stone sits at the waterline.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Exit: 1 (expected)
+
+Independent review reproduction before the fixes
+$ node /home/teo/.hermes/cache/scratch/agentteto-1d-review-red.vmuTuv4M/probe.mjs
+Uninitialized module namespace: ReferenceError
+Prototype-stripped Date as wait arguments: {"actionId":"wait","success":true,"message":"Waited at Pond."}
+Tick after Date: 8
+Exit: 0 (defects reproduced by the probe)
+
+Review regression RED: Date, real module namespace and null-prototype control
+$ node --test --test-name-pattern='Date with|module namespace|plain null-prototype' tests/action-execution.test.ts
+✖ rejects a Date with null as its prototype (4.634892ms)
+✖ rejects a Date with Object.prototype as its prototype (0.407626ms)
+✔ accepts plain null-prototype proposal and argument records (0.640725ms)
+✖ rejects a module namespace with an uninitialized export (0.455806ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.059514
+
+✖ failing tests:
+
+test at tests/action-execution.test.ts:60:3
+✖ rejects a Date with null as its prototype (4.634892ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    ok(!result.success)
+
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:10:3)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:63:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/action-execution.test.ts:60:3
+✖ rejects a Date with Object.prototype as its prototype (0.407626ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    ok(!result.success)
+
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:10:3)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:63:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/action-execution.test.ts:193:7
+✖ rejects a module namespace with an uninitialized export (0.455806ms)
+  ReferenceError [Error]: uninitialized is not defined
+      at Object.getOwnPropertyDescriptor (<anonymous>)
+      at readDataRecord (file:///home/teo/Documents/AgentTeto/autonomous-life/src/in-memory-world.ts:30:31)
+      at Object.execute (file:///home/teo/Documents/AgentTeto/autonomous-life/src/in-memory-world.ts:99:24)
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:9:24)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:197:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+Exit: 1 (expected)
+
+Additional RED for native non-record containers
+$ node --test --test-name-pattern='native non-record containers' tests/action-execution.test.ts
+✖ rejects native non-record containers and boxed values with ordinary prototypes (4.472214ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.339046
+
+✖ failing tests:
+
+test at tests/action-execution.test.ts:77:1
+✖ rejects native non-record containers and boxed values with ordinary prototypes (4.472214ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    ok(!result.success)
+
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:10:3)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:80:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+Exit: 1 (expected)
+
+1D runtime gate: isolated network namespace (loopback only); no .env or API credential variables.
+Validated source and config SHA-256:
+aa4c847438bed822441fbf3f5067bcd6e2433de4abbb15574885b39b8bdadbc5  src/contracts.ts
+ce9185756c53aeb27b14b2df616a761113862fd414d444805313ea7952fd360d  src/in-memory-world.ts
+553ec3933e3a33d48f89661199c9f0e90312170ec373607a02c7c126ce890d39  src/index.ts
+5cf1a004ea8070236a90c49121499cc03e27fd1368f60b7d6c80f437698ee38c  tests/action-execution.test.ts
+9ac9702b5bd30fbfda51466d31c6856c0551e57effe2c539a58afdeb920eb217  tests/contracts.test.ts
+ceeb1aad09e73095c54badddf6dee96f3e91d2ba58bc312f64c58018065849da  tests/in-memory-world.test.ts
+052c3fd5782a7470c5e166cf6c50ad9ab774d53251a8d192b54135cfa2cf82d7  tests/smoke.test.ts
+245d71a9fbd479117b257a84e9dde438436a6e93d6293e08cae60a9501cb6c48  package.json
+b2e79ede0bcdc7612e627466972c1d79f7c076f2b96ceffed0a3a30da62169e7  package-lock.json
+2067e88745ec41a90f53acc65627f0f2c01119c32b5aafd81fc7bf728815d0fd  tsconfig.json
+
+$ node --version
+v26.12.1
+Exit: 0
+
+$ npm --version
+12.2.2
+Exit: 0
+
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+Zero runtime dependencies.
+
+$ npm run typecheck
+Exit: 0
+
+$ npm run build
+Exit: 0
+
+$ npm test
+✔ rejects malformed proposal envelopes without changing a non-default world (2.255721ms)
+✔ rejects getters and proxies at the runtime boundary without invoking them (0.391766ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.604825ms)
+✔ rejects a Date with null as its prototype (0.159119ms)
+✔ rejects a Date with Object.prototype as its prototype (0.126259ms)
+✔ accepts plain null-prototype proposal and argument records (0.11177ms)
+✔ rejects native non-record containers and boxed values with ordinary prototypes (0.290648ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.162378ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.226488ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.197278ms)
+✔ rejects unknown destinations and movement to the current location (0.156919ms)
+✔ rejects nonexistent objects and objects at other locations (0.147398ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.971563ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.166079ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.086669ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.174969ms)
+✔ rejects a module namespace with an uninitialized export (0.294527ms)
+✔ world and cognition contract messages round-trip without losing fields (0.757924ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.106499ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (0.878453ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.311577ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.200119ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.678005ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.317947ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.217178ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.182019ms)
+✔ reports the initialized project name, version and status (1.473938ms)
+✔ running the entry point prints the expected banner and exits (27.37524ms)
+✔ importing the entry point is silent and exits (25.343776ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.475409
+Exit: 0
+29 distinct source tests verified.
+
+$ node --test 'dist/tests/**/*.test.js'
+✔ rejects malformed proposal envelopes without changing a non-default world (2.40344ms)
+✔ rejects getters and proxies at the runtime boundary without invoking them (0.319297ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.627545ms)
+✔ rejects a Date with null as its prototype (0.144049ms)
+✔ rejects a Date with Object.prototype as its prototype (0.103759ms)
+✔ accepts plain null-prototype proposal and argument records (0.091129ms)
+✔ rejects native non-record containers and boxed values with ordinary prototypes (0.241908ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.148258ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.187739ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.177229ms)
+✔ rejects unknown destinations and movement to the current location (0.153998ms)
+✔ rejects nonexistent objects and objects at other locations (0.205679ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.889903ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.188758ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.099409ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.189429ms)
+✔ rejects a module namespace with an uninitialized export (0.594025ms)
+✔ world and cognition contract messages round-trip without losing fields (1.041281ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.119789ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (1.403929ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.326828ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.271347ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.426387ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.364027ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.301978ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.218958ms)
+✔ reports the initialized project name, version and status (0.932083ms)
+✔ running the entry point prints the expected banner and exits (16.434247ms)
+✔ importing the entry point is silent and exits (10.761313ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.908568
+Exit: 0
+All 29 compiled test names match the source suite.
+
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+1D runtime gates passed.
+
+Second independent review: blocking probe after the passing suite
+Node v26.12.1, candidate unchanged since the 29/29 source and compiled tests above.
+See the handoff for the reproduction command. Expected: invalid arguments and no effects.
+{"prototype":"null","before":7,"after":8,"result":{"actionId":"wait","success":true,"message":"Waited at Pond."}}
+{"prototype":"Object.prototype","before":7,"after":8,"result":{"actionId":"wait","success":true,"message":"Waited at Pond."}}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    {
+      prototype: 'null',
++     success: true,
++     tick: 8
+-     success: false,
+-     tick: 7
+    },
+    {
+      prototype: 'Object.prototype',
++     success: true,
++     tick: 8
+-     success: false,
+-     tick: 7
+    }
+  ]
+
+    at file:///home/teo/Documents/AgentTeto/autonomous-life/[eval1]:1:650
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:226:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:223:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    { prototype: 'null', success: true, tick: 8 },
+    { prototype: 'Object.prototype', success: true, tick: 8 }
+  ],
+  expected: [
+    { prototype: 'null', success: false, tick: 7 },
+    { prototype: 'Object.prototype', success: false, tick: 7 }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.12.1
+Exit: 1 (blocking assertion; both malformed inputs executed successfully)
+
+1D acceptance: BLOCKED. No implementation commit.
+
+=== Corrective authorization: serialized JSON boundary ===
+All content above records the previously blocked candidate.
+
+$ node --test --test-name-pattern='rejects raw WeakRef|moving changes' tests/action-execution.test.ts
+✖ rejects raw WeakRef arguments and envelopes with either previously reported prototype (3.091913ms)
+✖ moving changes the location and tick exactly once and refreshes the offerings (0.779831ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.914217
+
+✖ failing tests:
+
+test at tests/action-execution.test.ts:60:1
+✖ rejects raw WeakRef arguments and envelopes with either previously reported prototype (3.091913ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    ok(!result.success)
+
+      at expectFailure (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:15:3)
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:64:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/action-execution.test.ts:114:1
+✖ moving changes the location and tick exactly once and refreshes the offerings (0.779831ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   actionId: null,
+  +   error: {
+  +     code: 'invalid_proposal',
+  +     message: 'Expected a proposal with an action ID and arguments.'
+  +   },
+  +   success: false
+  -   actionId: 'move',
+  -   message: 'Moved to Pond.',
+  -   success: true
+    }
+
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/action-execution.test.ts:117:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { actionId: null, success: false, error: { code: 'invalid_proposal', message: 'Expected a proposal with an action ID and arguments.' } },
+    expected: { actionId: 'move', success: true, message: 'Moved to Pond.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+Exit: 1 (expected before the boundary change)
+
+Corrected 1D runtime gate: isolated network namespace (loopback only); no .env or API credential variables.
+Validated source and config SHA-256:
+7566580871d6b218c0052740a2a63e554016dc7050c273c4f2c402496ef2ef9c  src/contracts.ts
+7d422bddcceb4e5cfc78a14db5ed757d1ddf998e7ac1f585cf3a76b6716d9cbd  src/in-memory-world.ts
+553ec3933e3a33d48f89661199c9f0e90312170ec373607a02c7c126ce890d39  src/index.ts
+55c5f0720f7810231083f907d298dafd49e93bcfc34f26a33ec0bb3b984f788e  tests/action-execution.test.ts
+6fce5131dfa028506daa9a031a2009b4685d7bf7bd481e494ac8d9dc9afd2ac8  tests/contracts.test.ts
+0ff2ea0a7ff9ed33ae8a658c11363816969a5fa842325f4eda2a4a49557ca094  tests/in-memory-world.test.ts
+052c3fd5782a7470c5e166cf6c50ad9ab774d53251a8d192b54135cfa2cf82d7  tests/smoke.test.ts
+245d71a9fbd479117b257a84e9dde438436a6e93d6293e08cae60a9501cb6c48  package.json
+b2e79ede0bcdc7612e627466972c1d79f7c076f2b96ceffed0a3a30da62169e7  package-lock.json
+2067e88745ec41a90f53acc65627f0f2c01119c32b5aafd81fc7bf728815d0fd  tsconfig.json
+
+$ node --version
+v26.12.1
+Exit: 0
+
+$ npm --version
+12.2.2
+Exit: 0
+
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+Zero runtime dependencies.
+
+$ npm run typecheck
+Exit: 0
+
+$ npm run build
+Exit: 0
+
+$ npm test
+✔ rejects malformed JSON without changing a non-default world (1.78431ms)
+✔ validates the exact parsed proposal envelope and preserves recoverable IDs (0.455705ms)
+✔ rejects non-string input without invoking getters, proxy traps, toJSON or coercion (0.599173ms)
+✔ rejects raw WeakRef arguments and envelopes with either previously reported prototype (0.380436ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.587243ms)
+✔ prototype-related own JSON keys cannot supply required fields or bypass exact-key checks (0.253177ms)
+✔ validates final duplicate-key values as defined by JSON.parse (0.174798ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.175928ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.183768ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.258917ms)
+✔ rejects unknown destinations and movement to the current location (0.198198ms)
+✔ rejects nonexistent objects and objects at other locations (0.151078ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.777781ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.169908ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.081569ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.182877ms)
+✔ world and cognition contract messages round-trip without losing fields (0.750671ms)
+✔ typed fixtures serialize a trusted proposal for the world without a runtime dependency (0.132508ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (0.89364ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.287466ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.201408ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.318046ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.658722ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.231087ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.179718ms)
+✔ reports the initialized project name, version and status (1.498323ms)
+✔ running the entry point prints the expected banner and exits (28.405339ms)
+✔ importing the entry point is silent and exits (24.478214ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.836461
+Exit: 0
+28 distinct source tests verified.
+
+$ node --test 'dist/tests/**/*.test.js'
+✔ rejects malformed JSON without changing a non-default world (1.421694ms)
+✔ validates the exact parsed proposal envelope and preserves recoverable IDs (0.87788ms)
+✔ rejects non-string input without invoking getters, proxy traps, toJSON or coercion (0.589844ms)
+✔ rejects raw WeakRef arguments and envelopes with either previously reported prototype (0.252088ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.441945ms)
+✔ prototype-related own JSON keys cannot supply required fields or bypass exact-key checks (0.235277ms)
+✔ validates final duplicate-key values as defined by JSON.parse (0.195878ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.186048ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.178888ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.188397ms)
+✔ rejects unknown destinations and movement to the current location (0.184968ms)
+✔ rejects nonexistent objects and objects at other locations (0.151708ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.719042ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.215938ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.095879ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.200908ms)
+✔ world and cognition contract messages round-trip without losing fields (0.715932ms)
+✔ typed fixtures serialize a trusted proposal for the world without a runtime dependency (0.128308ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (4.395021ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.293926ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.279817ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.386686ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.309657ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.229218ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.239957ms)
+✔ reports the initialized project name, version and status (0.9204ms)
+✔ running the entry point prints the expected banner and exits (17.254155ms)
+✔ importing the entry point is silent and exits (11.157074ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.853868
+Exit: 0
+All 28 compiled test names match the source suite.
+
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+Corrected 1D runtime gates passed.
