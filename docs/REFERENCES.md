@@ -13,9 +13,15 @@
 - `sample-observation.json`: `self` is separate from world context, and `available_actions` names the actions currently offered. All 11 advertised names in this sample match manifest actions.[3][4]
 - Influence in 1B: give actions stable keys and parameter metadata, and have the world advertise currently available actions with the observation. Local choices: explicit world and creature IDs, inlined action specs instead of references to a separate manifest, recursively read-only snapshots, JSON-shaped named arguments, discriminated outcomes, and transport-free interfaces. No Pino JSON or code was copied into the repo; its health, time, environmental, and protocol fields are not part of 1B.
 
+## 1C — Pino example town
+
+- Same pinned revision, accessed 2026-12-22. `town.mjs` lines 17–25: `makeTown` clones the manifest and the starting observation for each instance. Lines 33–44: `observe` filters action names based on the town's current state and returns a cloned observation; the example also resets its internal action label on observation.[5]
+- Influence in 1C: own state separately from callers, derive action offerings from current context, and detach the observation before handing it out. Quiet Hollow uses its own places, objects, identities and action metadata. Observing does not modify state. Pino's frames, cooldowns, action effects, clock advancement and needs are not implemented. No reference code or data was copied or executed.
+
 ## Sources
 
 [1] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/README.md — Pino agent loop — README at 7603e85
 [2] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/LICENSE — Pino agent loop — MIT license at 7603e85
 [3] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/sample-manifest.json — Pino agent loop — sample manifest at 7603e85
 [4] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/sample-observation.json — Pino agent loop — sample observation at 7603e85
+[5] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/town.mjs — Pino agent loop — example town at 7603e85

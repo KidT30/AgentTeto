@@ -1,0 +1,170 @@
+1C test-first checks (expected failures before implementation)
+
+$ node --test tests/in-memory-world.test.ts
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/teo/Documents/AgentTeto/autonomous-life/src/in-memory-world.ts' imported from /home/teo/Documents/AgentTeto/autonomous-life/tests/in-memory-world.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/teo/Documents/AgentTeto/autonomous-life/src/in-memory-world.ts'
+}
+
+Node.js v26.12.1
+✖ tests/in-memory-world.test.ts (52.64112ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.146774
+
+✖ failing tests:
+
+test at tests/in-memory-world.test.ts:1:1
+✖ tests/in-memory-world.test.ts (52.64112ms)
+  'test failed'
+Exit: 1 (expected)
+
+$ node --test --test-name-pattern='selects location-specific' tests/in-memory-world.test.ts
+✖ selects location-specific actions and targets from injected starting conditions (1.601718ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.513523
+
+✖ failing tests:
+
+test at tests/in-memory-world.test.ts:48:1
+✖ selects location-specific actions and targets from injected starting conditions (1.601718ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'nest' !== 'pond'
+
+      at TestContext.<anonymous> (file:///home/teo/Documents/AgentTeto/autonomous-life/tests/in-memory-world.test.ts:50:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'nest',
+    expected: 'pond',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+Exit: 1 (expected)
+
+1C runtime gate: isolated network namespace (loopback only); no .env or API credential variables.
+Validated source and config SHA-256:
+5f3f8275ab0cbf0ce588be2ff1a505a917c707f4a05a9dade380377146cab199  src/contracts.ts
+32f14a17f55924b063e95fb4df08dc17055507433b5960f591fa0ecba9d5299e  src/in-memory-world.ts
+553ec3933e3a33d48f89661199c9f0e90312170ec373607a02c7c126ce890d39  src/index.ts
+9ac9702b5bd30fbfda51466d31c6856c0551e57effe2c539a58afdeb920eb217  tests/contracts.test.ts
+e8729c93be1d39ee25c3f66b347dc5904c766026a3c7d8d0b4af84334062de0c  tests/in-memory-world.test.ts
+052c3fd5782a7470c5e166cf6c50ad9ab774d53251a8d192b54135cfa2cf82d7  tests/smoke.test.ts
+245d71a9fbd479117b257a84e9dde438436a6e93d6293e08cae60a9501cb6c48  package.json
+b2e79ede0bcdc7612e627466972c1d79f7c076f2b96ceffed0a3a30da62169e7  package-lock.json
+2067e88745ec41a90f53acc65627f0f2c01119c32b5aafd81fc7bf728815d0fd  tsconfig.json
+
+$ node --version
+v26.12.1
+Exit: 0
+
+$ npm --version
+12.2.2
+Exit: 0
+
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+Zero runtime dependencies.
+
+$ npm run typecheck
+Exit: 0
+
+$ npm run build
+Exit: 0
+
+$ npm test
+✔ world and cognition contract messages round-trip without losing fields (0.733132ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.102809ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (0.84503ms)
+✔ returns an explicit failure for advertised and unknown actions without changing state (0.331306ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.151908ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.401115ms)
+✔ each location observation and unsupported result round-trip as JSON (0.223627ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.224607ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.184068ms)
+✔ reports the initialized project name, version and status (1.428154ms)
+✔ running the entry point prints the expected banner and exits (28.547606ms)
+✔ importing the entry point is silent and exits (29.162789ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.221232
+Exit: 0
+All 1A, 1B and 1C test names and counts verified.
+
+$ node --test 'dist/tests/**/*.test.js'
+✔ world and cognition contract messages round-trip without losing fields (0.729412ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.106569ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (4.28955ms)
+✔ returns an explicit failure for advertised and unknown actions without changing state (0.360936ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.239347ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.366226ms)
+✔ each location observation and unsupported result round-trip as JSON (0.237907ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.206807ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.195877ms)
+✔ reports the initialized project name, version and status (0.93426ms)
+✔ running the entry point prints the expected banner and exits (15.839495ms)
+✔ importing the entry point is silent and exits (10.379518ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.407086
+Exit: 0
+All 1A, 1B and 1C test names and counts verified.
+
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+1C runtime gates passed.
