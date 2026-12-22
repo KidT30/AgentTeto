@@ -1,0 +1,254 @@
+1E validation evidence — 2026-12-22
+
+Previous milestone acceptance (Git reflog read-back):
+1c547ce067e79392aa4865388d80dddcca30fd0d merge milestone/1D: Fast-forward
+1c547ce067e79392aa4865388d80dddcca30fd0d branch: Created from HEAD
+
+=== Accepted 1D source baseline ===
+$ npm test
+npm notice run autonomous-life@0.1.0 test
+npm notice run node --test "tests/**/*.test.ts"
+✔ rejects malformed JSON without changing a non-default world (1.869112ms)
+✔ validates the exact parsed proposal envelope and preserves recoverable IDs (0.490286ms)
+✔ rejects non-string input without invoking getters, proxy traps, toJSON or coercion (0.613654ms)
+✔ rejects raw WeakRef arguments and envelopes with either previously reported prototype (0.366537ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.512245ms)
+✔ prototype-related own JSON keys cannot supply required fields or bypass exact-key checks (0.257267ms)
+✔ validates final duplicate-key values as defined by JSON.parse (0.277267ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.276447ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.291887ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.291577ms)
+✔ rejects unknown destinations and movement to the current location (0.261627ms)
+✔ rejects nonexistent objects and objects at other locations (0.252828ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (1.227408ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.251888ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.137169ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.301107ms)
+✔ world and cognition contract messages round-trip without losing fields (0.909782ms)
+✔ typed fixtures serialize a trusted proposal for the world without a runtime dependency (0.136408ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (0.881112ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.284977ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.201608ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.329797ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.664724ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.218418ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.185638ms)
+✔ reports the initialized project name, version and status (1.647394ms)
+✔ running the entry point prints the expected banner and exits (30.014624ms)
+✔ importing the entry point is silent and exits (23.687755ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.174355
+
+=== Expected test-first failure before provider implementation ===
+$ node --test tests/mock-cognition-provider.test.ts
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/teo/Documents/AgentTeto/autonomous-life/src/mock-cognition-provider.ts' imported from /home/teo/Documents/AgentTeto/autonomous-life/tests/mock-cognition-provider.test.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/teo/Documents/AgentTeto/autonomous-life/src/mock-cognition-provider.ts'
+}
+
+Node.js v26.12.1
+✖ tests/mock-cognition-provider.test.ts (59.009441ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.346021
+
+✖ failing tests:
+
+test at tests/mock-cognition-provider.test.ts:1:1
+✖ tests/mock-cognition-provider.test.ts (59.009441ms)
+  'test failed'
+Exit: 1 (expected; mock module not yet implemented)
+
+=== Final offline runtime gate (unmodified transcript) ===
+1E runtime gate: isolated network namespace (loopback only); no .env or API credential variables.
+Validated source and config SHA-256:
+1327f12131f1ba361ccbe7ca24ae334cbee33356c2bfd943d8eee7f1eea0717e  src/contracts.ts
+7d422bddcceb4e5cfc78a14db5ed757d1ddf998e7ac1f585cf3a76b6716d9cbd  src/in-memory-world.ts
+553ec3933e3a33d48f89661199c9f0e90312170ec373607a02c7c126ce890d39  src/index.ts
+40a31247f37f696c98e7318c4102b25e14a49e64ff289c55f993d2289b0c3132  src/mock-cognition-provider.ts
+55c5f0720f7810231083f907d298dafd49e93bcfc34f26a33ec0bb3b984f788e  tests/action-execution.test.ts
+98d30e82a2e834008d9d51261152c6ace482b4372ac7867720bd4cee0dda3a93  tests/contracts.test.ts
+0ff2ea0a7ff9ed33ae8a658c11363816969a5fa842325f4eda2a4a49557ca094  tests/in-memory-world.test.ts
+7a8da23603805b962dc058d2da03e158475c6aec5d3d8c8491b0de2a44678ff8  tests/mock-cognition-provider.test.ts
+052c3fd5782a7470c5e166cf6c50ad9ab774d53251a8d192b54135cfa2cf82d7  tests/smoke.test.ts
+245d71a9fbd479117b257a84e9dde438436a6e93d6293e08cae60a9501cb6c48  package.json
+b2e79ede0bcdc7612e627466972c1d79f7c076f2b96ceffed0a3a30da62169e7  package-lock.json
+2067e88745ec41a90f53acc65627f0f2c01119c32b5aafd81fc7bf728815d0fd  tsconfig.json
+
+$ node --version
+v26.12.1
+Exit: 0
+
+$ npm --version
+12.2.2
+Exit: 0
+
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+Zero runtime dependencies.
+
+$ npm run typecheck
+Exit: 0
+
+$ npm run build
+Exit: 0
+Compiled mock module contains no runtime imports.
+
+$ npm test
+✔ rejects malformed JSON without changing a non-default world (1.930092ms)
+✔ validates the exact parsed proposal envelope and preserves recoverable IDs (0.495816ms)
+✔ rejects non-string input without invoking getters, proxy traps, toJSON or coercion (0.767313ms)
+✔ rejects raw WeakRef arguments and envelopes with either previously reported prototype (0.277058ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.460545ms)
+✔ prototype-related own JSON keys cannot supply required fields or bypass exact-key checks (0.263288ms)
+✔ validates final duplicate-key values as defined by JSON.parse (0.181829ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.193719ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.202798ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.222398ms)
+✔ rejects unknown destinations and movement to the current location (0.160638ms)
+✔ rejects nonexistent objects and objects at other locations (0.159879ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.759523ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.160689ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.081929ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.172728ms)
+✔ world and cognition contract messages round-trip without losing fields (0.752673ms)
+✔ typed fixtures serialize a trusted proposal for the world without a runtime dependency (0.195888ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (0.916431ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.330197ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.295457ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.857742ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.325177ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.232687ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.182959ms)
+✔ mock cognition returns deterministic JSON for the observed tick (1.269739ms)
+✔ the first supported advertised value wins and the mock never invents a target (0.171988ms)
+✔ empty and exhausted world offerings produce null rather than a fabricated wait (0.583154ms)
+✔ unsupported metadata is skipped and fallback wait must be advertised (0.214718ms)
+✔ independent and interleaved calls leave both observations unchanged (0.262627ms)
+✔ only a manual caller can execute the mock proposal on the existing world (0.298867ms)
+✔ a test-only script can deliver malformed or unavailable proposals, errors, and exhaustion (0.469446ms)
+✔ reports the initialized project name, version and status (1.906272ms)
+✔ running the entry point prints the expected banner and exits (29.191284ms)
+✔ importing the entry point is silent and exits (24.051871ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.603947
+Exit: 0
+35 distinct source tests verified.
+
+$ node --test 'dist/tests/**/*.test.js'
+✔ rejects malformed JSON without changing a non-default world (1.402808ms)
+✔ validates the exact parsed proposal envelope and preserves recoverable IDs (0.947761ms)
+✔ rejects non-string input without invoking getters, proxy traps, toJSON or coercion (0.880072ms)
+✔ rejects raw WeakRef arguments and envelopes with either previously reported prototype (0.235688ms)
+✔ rejects unknown action IDs and non-empty or malformed wait arguments (0.379457ms)
+✔ prototype-related own JSON keys cannot supply required fields or bypass exact-key checks (0.207338ms)
+✔ validates final duplicate-key values as defined by JSON.parse (0.185529ms)
+✔ can reach the maximum safe tick but rejects any further executed tick (0.153598ms)
+✔ moving changes the location and tick exactly once and refreshes the offerings (0.168838ms)
+✔ inspecting reports the authoritative description and advances only the tick (0.175719ms)
+✔ rejects unknown destinations and movement to the current location (0.168769ms)
+✔ rejects nonexistent objects and objects at other locations (0.142319ms)
+✔ rejects missing, unexpected and mistyped arguments for move and inspect (0.623074ms)
+✔ rejects a formerly offered inspection after moving to an empty location (0.169858ms)
+✔ tick overflow prevents otherwise valid movement and inspection without partial effects (0.0902ms)
+✔ successful execution keeps old snapshots, mutated new snapshots and separate worlds isolated (0.192379ms)
+✔ world and cognition contract messages round-trip without losing fields (0.730373ms)
+✔ typed fixtures serialize a trusted proposal for the world without a runtime dependency (0.135479ms)
+✔ starts one bird in the nest at tick zero with a stable world and visible object (4.48163ms)
+✔ waiting at the pond advances only the tick, without mutating the caller proposal (0.352797ms)
+✔ selects location-specific actions and targets from injected starting conditions (0.237478ms)
+✔ rejects invalid seeds and canonicalizes zero for JSON observations (0.430986ms)
+✔ each location observation and successful and failed results round-trip as JSON (0.341207ms)
+✔ runtime mutations of the entire snapshot tree cannot reach authoritative state (0.350056ms)
+✔ world instances copy their seed and a fresh instance explicitly resets the test state (0.234208ms)
+✔ mock cognition returns deterministic JSON for the observed tick (4.672148ms)
+✔ the first supported advertised value wins and the mock never invents a target (0.153659ms)
+✔ empty and exhausted world offerings produce null rather than a fabricated wait (0.139149ms)
+✔ unsupported metadata is skipped and fallback wait must be advertised (0.202308ms)
+✔ independent and interleaved calls leave both observations unchanged (0.329507ms)
+✔ only a manual caller can execute the mock proposal on the existing world (0.289518ms)
+✔ a test-only script can deliver malformed or unavailable proposals, errors, and exhaustion (0.503476ms)
+✔ reports the initialized project name, version and status (0.98873ms)
+✔ running the entry point prints the expected banner and exits (15.816316ms)
+✔ importing the entry point is silent and exits (10.372265ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.560827
+Exit: 0
+All 35 compiled test names match the source suite.
+
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+1E runtime gates passed.
+
+=== Staged TypeScript additions: scoped static scan ===
+credential assignment: 0 matches
+shell invocation: 0 matches
+dynamic eval/exec: 0 matches
+unsafe deserialization: 0 matches
+SQL interpolation: 0 matches
+runtime network API: 0 matches
+
+=== Focused independent review (deleg_b638c593) ===
+Verdict: passed. Security concerns: none. Logic errors: none.
+Reviewed: code, tests, documentation, and scoped static scan.
+The provider returns one serialized proposal or null, selects only supported advertised actions and exact argument values, and has no world access, mutation, network activity, or execution loop. Tests cover determinism, non-mutation, and manual execution through the unchanged world validator.
+Non-blocking suggestion: explicitly assert that surrounding whitespace in an advertised nonblank value is preserved. No changes were made to the reviewed candidate.
+
+=== Implementation commit verification ===
+All 12 staged source/config SHA-256 values matched the offline gate.
+The committed implementation diff matched the reviewed staged diff byte-for-byte.
+Verified implementation: 52165aa081587d3c5e5d2ec599200866bbc76928
+Accepted base: 1c547ce067e79392aa4865388d80dddcca30fd0d
