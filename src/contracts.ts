@@ -68,8 +68,8 @@ export type ActionResult = {
 };
 
 export interface CognitionProvider {
-  /** Receives only a snapshot. A null result proposes no action. */
-  propose(observation: ObservationSnapshot): Promise<ActionProposal | null>;
+  /** Receives only a snapshot. Returns serialized proposal text, or null to propose no action. */
+  propose(snapshot: ObservationSnapshot): Promise<string | null>;
 }
 
 export interface World {

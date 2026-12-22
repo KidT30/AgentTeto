@@ -24,6 +24,12 @@
 - `04-the-loop.mjs` lines 37–46 reads the current observation, including offerings, and lines 60–67 sends a decision to `town.act` and prints the world-owned result. The demo describes how effects appear in the next observation.[6]
 - Influence in 1D: keep proposals separate from authoritative effects, recheck capabilities against current state, and return a truthful result. Unlike the example, Quiet Hollow rejects malformed data and keeps failures entirely non-mutating. No transport frames, cooldowns, event history, loops, model calls, code, or data were copied.
 
+## 1E — Credential-free stand-in decisions
+
+- Same pinned revision, accessed 2026-12-22. `groq.mjs` lines 49–59 returns `null` without sending a request when no key is available. `04-the-loop.mjs` lines 27–32 and 53–58 supply prewritten decisions when there is no parsed reply; lines 60–66 pass the decision to the world separately.[6][8]
+- `prompt.mjs` lines 8–26 filters manifest actions by the observation's `available_actions` and includes advertised parameter choices. Lines 67–78 return the first parsed decision or `null` on malformed or missing output.[7]
+- Influence in 1E: deterministic decisions without credentials, restricted to advertised capabilities and choices, with execution left to the caller and world. The local mock derives its choice from each snapshot rather than replaying Pino's fixed stand-ins. It does not construct prompts, read credentials, or call any model. No reference code or data was copied or executed.
+
 ## Sources
 
 [1] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/README.md — Pino agent loop — README at 7603e85
@@ -32,3 +38,5 @@
 [4] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/sample-observation.json — Pino agent loop — sample observation at 7603e85
 [5] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/town.mjs — Pino agent loop — example town at 7603e85
 [6] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/04-the-loop.mjs — Pino agent loop — observe/act/feedback demo at 7603e85
+[7] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/prompt.mjs — Pino agent loop — available actions and decision parsing at 7603e85
+[8] https://raw.githubusercontent.com/frommybrain/pino-agent-loop/7603e85a2487a7eaef4b69d575fd1f742d4623c1/groq.mjs — Pino agent loop — credential-free dry-run branch at 7603e85

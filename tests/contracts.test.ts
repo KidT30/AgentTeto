@@ -57,6 +57,8 @@ if (false) {
   const typedWorld: World = { observe: () => snapshot, execute: () => success };
   // @ts-expect-error — the mutation entry point requires serialized text, not a live proposal.
   typedWorld.execute(proposal);
+  // @ts-expect-error — provider responses are serialized proposal text or null.
+  const rawProvider: CognitionProvider = { propose: async () => proposal };
 }
 
 test('world and cognition contract messages round-trip without losing fields', () => {
@@ -78,10 +80,11 @@ test('typed fixtures serialize a trusted proposal for the world without a runtim
       return success;
     },
   };
-  const provider: CognitionProvider = { propose: async () => proposal };
+  const provider: CognitionProvider = { propose: async () => JSON.stringify(proposal) };
 
   const decision = await provider.propose(world.observe());
-  deepStrictEqual(decision, proposal);
   if (decision === null) throw new Error('Fixture proposal missing');
-  deepStrictEqual(world.execute(JSON.stringify(decision)), success);
+  const decoded: unknown = JSON.parse(decision);
+  deepStrictEqual(decoded, proposal);
+  deepStrictEqual(world.execute(decision), success);
 });

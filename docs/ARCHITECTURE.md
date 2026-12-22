@@ -9,7 +9,7 @@ A strict TypeScript ESM project with one status function, a CLI that prints the 
 [`src/contracts.ts`](../src/contracts.ts) exports types only; its module contains no world or provider code.
 
 - `World.observe()` produces a detached `ObservationSnapshot`: stable world and creature identities, JSON-shaped observation state, and the `ActionSpec`s available now. IDs are stable keys; names and descriptions are display text. Implementations must create the detached snapshot; `readonly` does not copy or freeze objects at runtime.
-- `CognitionProvider.propose(snapshot)` receives only that snapshot. It can return one `ActionProposal` asynchronously (`actionId` and named JSON arguments), or `null` to propose nothing. No model or transport is named by the interface.
+- `CognitionProvider.propose(snapshot)` receives only that snapshot. In 1E its output is now `Promise<string | null>`: serialized proposal text, or `null` to propose nothing. `ActionProposal` remains the trusted construction type. No model or transport is named by the interface.
 - 1B defined world-owned execution and outcomes. See 1D below for the current `World.execute(proposalJson: string)` signature. A result has either `success: true` with a message, or `success: false` with a structured error code and message. A proposal is not evidence that an action happened.
 - `ActionSpec.parameters` declares each parameter's JSON kind and requiredness. Scalar parameters can constrain allowed values; array/object kinds carry no nested schema in 1B. Pino's manifest and current-action listing inspired this split. Inlining the available specs, the field names, and the result shape are local choices; this is not Pino's wire protocol.
 
@@ -38,6 +38,14 @@ A strict TypeScript ESM project with one status function, a CLI that prints the 
 Each success advances the tick once. The request is checked against authoritative state, not the caller's last observation. Preparation has no effects; one assignment commits location and tick after all validation. If the tick is already `Number.MAX_SAFE_INTEGER`, observations advertise no actions and an otherwise valid request returns `tick_overflow`. All failures leave the world and caller proposal unchanged. Observations and results expose no authoritative mutable references.
 
 Failures carry a stable `error.code` and a human-readable message. A failure's `actionId` is the supplied nonblank string when recoverable from a parsed object, or `null` for non-string input, malformed JSON, a non-object envelope or a malformed ID. Successful results retain the original string-ID shape. The codes are `invalid_proposal`, `unknown_action`, `invalid_arguments`, `unknown_destination`, `destination_unavailable`, `action_unavailable`, `unknown_object`, `object_not_nearby`, and `tick_overflow`. Shape and ID checks precede argument checks; availability and target checks precede tick capacity. No action loop, provider, or calls to a model are required.
+
+## Implemented in 1E: deterministic mock cognition
+
+[`createMockCognitionProvider()`](../src/mock-cognition-provider.ts) implements the async cognition contract without a world reference, credentials, inference, or mutable provider state. Its only input is the trusted observation snapshot. It constructs and serializes its own typed proposal; it does not execute it. A caller can pass the returned string unchanged to the 1D world boundary, which still validates the current world independently. `null` means no proposal and must not be sent to execution as an action.
+
+- Selection starts at `tick % 3` in the order `inspect`, `move`, `wait`, then tries the rest of that order cyclically. If the tick is absent or not a non-negative safe integer, selection starts at `inspect`. For each ID, matching capabilities are considered in their advertised order.
+- `inspect` and `move` are supported only with one required string parameter (`objectId` or `locationId` respectively) and an advertised nonblank choice. The first such choice is used verbatim. `wait` is supported only when advertised with no parameters. Unsupported specifications are skipped; if none can be constructed, return `null`.
+- This policy tests the proposal boundary, not the bird's future personality. Scripted malformed/unavailable decisions, rejection, and exhaustion are covered by a test-only fixture. The real mock never deliberately emits them. There is no production orchestration, scheduling, or automatic execution.
 
 ## Design direction only
 
