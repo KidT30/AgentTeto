@@ -1,5 +1,7 @@
 # Autonomous Life Framework
 
+**GitHub archive:** [resume instructions and milestone checkpoints](RESUME.md) · [original handoff pack](hermes-autonomous-life-handoff/START-HERE.md).
+
 Version `0.1.0`. Milestone **1E: mock cognition**. Quiet Hollow is a deterministic, headless world with one bird, three locations, and three manually invoked actions. A credential-free mock can propose an action without executing it. The CLI still reports its initialized status and exits.
 
 ## Requirements
