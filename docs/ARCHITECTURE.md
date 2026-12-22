@@ -4,6 +4,17 @@
 
 A strict TypeScript ESM project with one status function, a CLI that prints the status and exits, and Node smoke tests. Importing the module has no startup effects. There is no runtime dependency, network service, or credential requirement.
 
+## Implemented in 1B: world/cognition contracts
+
+[`src/contracts.ts`](../src/contracts.ts) exports types only. There is no world or provider implementation.
+
+- `World.observe()` produces a detached `ObservationSnapshot`: stable world and creature identities, JSON-shaped observation state, and the `ActionSpec`s available now. IDs are stable keys; names and descriptions are display text. A future world must create the detached snapshot; `readonly` does not copy or freeze objects at runtime.
+- `CognitionProvider.propose(snapshot)` receives only that snapshot. It can return one `ActionProposal` asynchronously (`actionId` and named JSON arguments), or `null` to propose nothing. No model or transport is named by the interface.
+- `World.execute(proposal)` owns validation and outcomes. A result carries the action ID and either `success: true` with a message, or `success: false` with a structured error code and message. A proposal is not evidence that an action happened.
+- `ActionSpec.parameters` declares each parameter's JSON kind and requiredness. Scalar parameters can constrain allowed values; array/object kinds carry no nested schema in 1B. Pino's manifest and current-action listing inspired this split. Inlining the available specs, the field names, and the result shape are local choices; this is not Pino's wire protocol.
+
+**Trust boundary:** `JsonValue` describes JSON shape in TypeScript; it does not prove plain data, finite numbers, or absence of cycles and other non-JSON values. External payloads begin as `unknown`. A future boundary must parse and validate shapes before treating them as proposals, and the world must re-check current action availability, argument rules, and state preconditions before effects. Neither runtime validation nor action execution is implemented in 1B.
+
 ## Design direction only
 
 Build a persistent artificial-life simulation whose first inhabitant is a bird. Simulated feelings are not evidence of consciousness. Pino is the primary reference, not a dependency; see [REFERENCES.md](REFERENCES.md) for what was verified.

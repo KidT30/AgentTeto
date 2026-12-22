@@ -1,0 +1,329 @@
+1B test-first typecheck (expected failure before src/contracts.ts existed)
+$ npm run typecheck
+npm notice run autonomous-life@0.1.0 typecheck
+npm notice run tsc -p tsconfig.json --noEmit
+tests/contracts.test.ts(15,8): error TS2307: Cannot find module '../src/contracts.ts' or its corresponding type declarations.
+tests/contracts.test.ts(47,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/contracts.test.ts(49,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/contracts.test.ts(51,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/contracts.test.ts(53,3): error TS2578: Unused '@ts-expect-error' directive.
+tests/contracts.test.ts(55,3): error TS2578: Unused '@ts-expect-error' directive.
+Exit: 2 (expected)
+
+Rejected Node v24.2.0 / npm 11.3.0 floor — first offline smoke run
+$ npm test
+(node:243429) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ world and cognition contract messages round-trip without losing fields (0.710764ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.099769ms)
+(node:243430) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:243451) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:243462) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reports the initialized project name, version and status (3.164144ms)
+✖ running the entry point prints the expected banner and exits (32.667207ms)
+✔ importing the entry point is silent and exits (31.298069ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.331616
+
+✖ failing tests:
+
+test at tests/smoke.test.ts:19:1
+✖ running the entry point prints the expected banner and exits (32.667207ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + ''
+  - 'Autonomous Life Framework\nVersion: 0.1.0\nStatus: Initialized\n'
+
+      at TestContext.<anonymous> (file:///home/teo/.hermes/cache/scratch/agentteto-1b-matrix.IBduNC3q/v24.2.0/project/tests/smoke.test.ts:24:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:752:18)
+      at Test.postRun (node:internal/test_runner/test:1191:19)
+      at Test.run (node:internal/test_runner/test:1119:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Autonomous Life Framework\nVersion: 0.1.0\nStatus: Initialized\n',
+    operator: 'strictEqual'
+  }
+Exit: 1
+
+1B verification: isolated clean installs and offline gates
+$ git rev-parse HEAD
+85593d02e9358d0ec39202e01b2e66d1677ccf7f
+Exit: 0
+$ git rev-parse --short main
+85593d0
+Exit: 0
+$ git --version
+git version 2.56.1
+Exit: 0
+$ /usr/bin/bash --noprofile --norc -c 'command -v node; command -v npm; node --version; npm --version'
+/home/teo/.hermes/tools/node-26.12.1-linux-x64/bin/node
+/home/teo/.hermes/tools/npm-12.2.2-linux-x64/bin/npm
+v26.12.1
+12.2.2
+Exit: 0
+$ env -i PATH=/usr/bin:/bin /usr/bin/bash --noprofile --norc -c 'for name in node npm; do command -v "$name" || printf "%s not in system PATH\n" "$name"; done'
+node not in system PATH
+npm not in system PATH
+Exit: 0
+Lockfile: 3 integrity-pinned dev-only packages; no runtime dependencies.
+Validated source and config SHA-256:
+5f3f8275ab0cbf0ce588be2ff1a505a917c707f4a05a9dade380377146cab199  src/contracts.ts
+553ec3933e3a33d48f89661199c9f0e90312170ec373607a02c7c126ce890d39  src/index.ts
+9ac9702b5bd30fbfda51466d31c6856c0551e57effe2c539a58afdeb920eb217  tests/contracts.test.ts
+052c3fd5782a7470c5e166cf6c50ad9ab774d53251a8d192b54135cfa2cf82d7  tests/smoke.test.ts
+245d71a9fbd479117b257a84e9dde438436a6e93d6293e08cae60a9501cb6c48  package.json
+b2e79ede0bcdc7612e627466972c1d79f7c076f2b96ceffed0a3a30da62169e7  package-lock.json
+2067e88745ec41a90f53acc65627f0f2c01119c32b5aafd81fc7bf728815d0fd  tsconfig.json
+Archive checks against published Node SHASUMS256.txt:
+https://nodejs.org/dist/v24.2.0/SHASUMS256.txt
+91a0794f4dbc94bc4a9296139ed9101de21234982bae2b325e37ebd3462273e5  node-v24.2.0-linux-x64.tar.xz  (matched)
+https://nodejs.org/dist/v24.12.0/SHASUMS256.txt
+bdebee276e58d0ef5448f3d5ac12c67daa963dd5e0a9bb621a53d1cefbc852fd  node-v24.12.0-linux-x64.tar.xz  (matched)
+https://nodejs.org/dist/v26.0.0/SHASUMS256.txt
+345d558514c62622b5c7d1f7b5f2a19c31ab1405d217df49f010c5ea8decc0f4  node-v26.0.0-linux-x64.tar.xz  (matched)
+
+Exact reproduction of the rejected 24.2.0 floor and check of its replacement:
+$ /home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.2.0-linux-x64/bin/node entry.js
+{"main":true,"filename":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.js","argvEntry":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.js"}
+Exit: 0
+$ /home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.2.0-linux-x64/bin/node entry.ts
+{"main":false,"filename":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.ts","argvEntry":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.ts"}
+(node:244222) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Exit: 0
+$ /home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.12.0-linux-x64/bin/node entry.js
+{"main":true,"filename":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.js","argvEntry":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.js"}
+Exit: 0
+$ /home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.12.0-linux-x64/bin/node entry.ts
+{"main":true,"filename":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.ts","argvEntry":"/home/teo/.hermes/cache/scratch/agentteto-1b-matrix.pks7BUIx/entry-probe/entry.ts"}
+Exit: 0
+24.2.0: .ts CLI detection failed; 24.12.0: .js and .ts CLI detection passed.
+
+=== Node v24.12.0 / npm 11.6.2 ===
+$ /usr/bin/bash --noprofile --norc -c 'command -v node; command -v npm; node --version; npm --version'
+/home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.12.0-linux-x64/bin/node
+/home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v24.12.0-linux-x64/bin/npm
+v24.12.0
+11.6.2
+Exit: 0
+$ npm --registry=https://registry.npmjs.org/ ci --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000
+Exit: 0
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+$ /usr/bin/unshare --user --map-root-user --net /usr/bin/python - 'world and cognition contract messages round-trip without losing fields' 'typed fixtures pass a proposal from cognition to the world without a runtime dependency' 'reports the initialized project name, version and status' 'running the entry point prints the expected banner and exits' 'importing the entry point is silent and exits'
+Offline gate: loopback only, no .env or API-key environment variables.
+$ npm run typecheck
+Exit: 0
+$ npm run build
+Exit: 0
+$ npm test
+✔ world and cognition contract messages round-trip without losing fields (0.720134ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.101479ms)
+✔ reports the initialized project name, version and status (1.603277ms)
+✔ running the entry point prints the expected banner and exits (26.47301ms)
+✔ importing the entry point is silent and exits (23.839081ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.109331
+Exit: 0
+All expected tests discovered.
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ node --test 'dist/tests/**/*.test.js'
+✔ world and cognition contract messages round-trip without losing fields (0.710545ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.107189ms)
+✔ reports the initialized project name, version and status (1.043412ms)
+✔ running the entry point prints the expected banner and exits (12.61128ms)
+✔ importing the entry point is silent and exits (10.419878ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.969284
+Exit: 0
+All expected tests discovered.
+$ node --input-type=module -e 'import assert from '"'"'node:assert/strict'"'"'; assert.deepEqual(Object.keys(await import('"'"'./dist/src/contracts.js'"'"')), []);'
+Exit: 0
+Contracts module has no runtime exports and imports silently.
+Exit: 0
+v24.12.0 / npm 11.6.2: all 1B gates passed.
+
+=== Node v26.0.0 / npm 11.12.1 ===
+$ /usr/bin/bash --noprofile --norc -c 'command -v node; command -v npm; node --version; npm --version'
+/home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v26.0.0-linux-x64/bin/node
+/home/teo/.hermes/cache/scratch/agentteto-1b-node.oZulMGSX/node-v26.0.0-linux-x64/bin/npm
+v26.0.0
+11.12.1
+Exit: 0
+$ npm --registry=https://registry.npmjs.org/ ci --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000
+Exit: 0
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+$ /usr/bin/unshare --user --map-root-user --net /usr/bin/python - 'world and cognition contract messages round-trip without losing fields' 'typed fixtures pass a proposal from cognition to the world without a runtime dependency' 'reports the initialized project name, version and status' 'running the entry point prints the expected banner and exits' 'importing the entry point is silent and exits'
+Offline gate: loopback only, no .env or API-key environment variables.
+$ npm run typecheck
+Exit: 0
+$ npm run build
+Exit: 0
+$ npm test
+✔ world and cognition contract messages round-trip without losing fields (0.824104ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.121389ms)
+✔ reports the initialized project name, version and status (1.467318ms)
+✔ running the entry point prints the expected banner and exits (30.098371ms)
+✔ importing the entry point is silent and exits (27.6971ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.024531
+Exit: 0
+All expected tests discovered.
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ node --test 'dist/tests/**/*.test.js'
+✔ world and cognition contract messages round-trip without losing fields (0.735024ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.106729ms)
+✔ reports the initialized project name, version and status (0.920382ms)
+✔ running the entry point prints the expected banner and exits (15.214249ms)
+✔ importing the entry point is silent and exits (15.490387ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.36612
+Exit: 0
+All expected tests discovered.
+$ node --input-type=module -e 'import assert from '"'"'node:assert/strict'"'"'; assert.deepEqual(Object.keys(await import('"'"'./dist/src/contracts.js'"'"')), []);'
+Exit: 0
+Contracts module has no runtime exports and imports silently.
+Exit: 0
+v26.0.0 / npm 11.12.1: all 1B gates passed.
+
+=== Node v26.12.1 / npm 12.2.2 ===
+$ /usr/bin/bash --noprofile --norc -c 'command -v node; command -v npm; node --version; npm --version'
+/home/teo/.hermes/tools/node-26.12.1-linux-x64/bin/node
+/home/teo/.hermes/tools/npm-12.2.2-linux-x64/bin/npm
+v26.12.1
+12.2.2
+Exit: 0
+$ npm --registry=https://registry.npmjs.org/ ci --ignore-scripts --no-audit --no-fund --fetch-retries=0 --fetch-timeout=20000
+Exit: 0
+$ npm ls --omit=dev --all --json
+{
+  "version": "0.1.0",
+  "name": "autonomous-life"
+}
+Exit: 0
+$ /usr/bin/unshare --user --map-root-user --net /usr/bin/python - 'world and cognition contract messages round-trip without losing fields' 'typed fixtures pass a proposal from cognition to the world without a runtime dependency' 'reports the initialized project name, version and status' 'running the entry point prints the expected banner and exits' 'importing the entry point is silent and exits'
+Offline gate: loopback only, no .env or API-key environment variables.
+$ npm run typecheck
+Exit: 0
+$ npm run build
+Exit: 0
+$ npm test
+✔ world and cognition contract messages round-trip without losing fields (0.730785ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.107029ms)
+✔ reports the initialized project name, version and status (1.423259ms)
+✔ running the entry point prints the expected banner and exits (27.474462ms)
+✔ importing the entry point is silent and exits (25.546758ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.862956
+Exit: 0
+All expected tests discovered.
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+$ node --test 'dist/tests/**/*.test.js'
+✔ world and cognition contract messages round-trip without losing fields (0.733335ms)
+✔ typed fixtures pass a proposal from cognition to the world without a runtime dependency (0.106979ms)
+✔ reports the initialized project name, version and status (0.916082ms)
+✔ running the entry point prints the expected banner and exits (20.443908ms)
+✔ importing the entry point is silent and exits (10.969514ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.714027
+Exit: 0
+All expected tests discovered.
+$ node --input-type=module -e 'import assert from '"'"'node:assert/strict'"'"'; assert.deepEqual(Object.keys(await import('"'"'./dist/src/contracts.js'"'"')), []);'
+Exit: 0
+Contracts module has no runtime exports and imports silently.
+Exit: 0
+v26.12.1 / npm 12.2.2: all 1B gates passed.
+
+1B matrix passed on all 3 exact versions.

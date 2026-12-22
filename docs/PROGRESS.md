@@ -1,30 +1,13 @@
 # Milestone checkpoint
 
+## 1B — Basic world and creature interfaces: COMPLETE
+
+- The typed world/cognition boundary is in `src/contracts.ts`. The world advertises available actions and owns outcomes; cognition receives a detached read-only snapshot and proposes an action or nothing. Message types are JSON-shaped; they do not validate untrusted input at runtime.
+- `npm test` discovers all `tests/**/*.test.ts`. Runtime dependencies remain zero. `src/index.ts` and its initialized CLI behavior are unchanged.
+- Passed typecheck, build, 5/5 source tests, 5/5 compiled tests, and exact CLI-output checks offline on Node `24.12.0`, `26.0.0`, and `26.12.1`. Node `24.2.0` failed direct TypeScript CLI detection and is no longer declared supported. Other releases were not verified.
+- Full [1B handoff](handoffs/1B.md) and [validation evidence](handoffs/evidence/1B-validation.txt). Verified checkpoint: local `milestone/1B`; use `git log --diff-filter=A -1 --format=%H -- docs/handoffs/1B.md` to identify the completion commit.
+- No real world, runtime validation, provider, or networking was implemented. **Next: 1C — Minimal in-memory world. Not started. Explicit owner authorization required.**
+
 ## 1A — Project initialization: COMPLETE
 
-- Project: `/home/teo/Documents/AgentTeto/autonomous-life` (new, isolated). The earlier local project was not accessed.
-- Implemented: strict TypeScript ESM; `getProjectStatus()`; a CLI that prints the three-line initialization banner and exits; import-safe smoke coverage.
-- Decisions: no runtime packages. TypeScript and Node typings are exact dev dependencies, with a lockfile; native Node type stripping for development and tests, `tsc` for the production build. Used installed Node rather than changing the host. Pino's public overview and MIT license were verified; no upstream code was copied. See [REFERENCES.md](REFERENCES.md).
-- Files created: `src/index.ts`, `tests/smoke.test.ts`, `package.json`, `package-lock.json`, `tsconfig.json`, `.gitignore`, `.env.example`, `README.md`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/REFERENCES.md`, `docs/PROGRESS.md`. `node_modules/` and `dist/` are local, ignored outputs.
-
-## Validation — 2026-12-22
-
-Node `v26.12.1`, npm `12.2.2`, Git `2.56.1`. After dependency installation, all runtime checks below ran in a separate network namespace with only loopback, an empty temporary home, and no credentials or `.env`.
-
-| Command | Actual result |
-| --- | --- |
-| `npm ci --ignore-scripts --no-audit --no-fund` | Exit 0; three lockfile packages, all dev-only |
-| `npm run typecheck` | Exit 0 |
-| `npm run build` | Exit 0 |
-| `npm test` | Exit 0; 3 passed: status, CLI output, silent import |
-| `npm start` | Exit 0; exact banner on stdout, empty stderr |
-| `npm run dev` | Exit 0; same exact banner, empty stderr |
-| `node --test dist/tests/smoke.test.js` | Exit 0; the same 3 checks also passed against emitted JavaScript |
-
-Verified implementation baseline: `322de78105a93de4e1f20f0f08fa229379ee7b11` on `main`. See the [full 1A handoff](handoffs/1A.md) and [durable runtime transcript](handoffs/evidence/1A-validation.txt).
-
-## Limits and stop gate
-
-Only the installed Node 26 build was exercised; Node 24 was not tested. No world, model calls, scheduler, persistence, rendering, deployment, or future subsystems were implemented. No credentials or running services are required.
-
-**Next: 1B — Basic world and creature interfaces. Not started. Explicit owner authorization required.** Read `AGENTS.md` and `../hermes-autonomous-life-handoff/milestones/1B-contracts.md` from the project root only when authorized.
+Verified implementation baseline: `322de78105a93de4e1f20f0f08fa229379ee7b11`. See the [1A handoff](handoffs/1A.md) and [1A validation evidence](handoffs/evidence/1A-validation.txt).
