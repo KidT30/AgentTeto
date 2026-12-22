@@ -1,0 +1,59 @@
+Isolated network namespace (loopback only); no .env or API environment keys.
+
+$ node --version
+v26.12.1
+Exit: 0
+
+$ npm --version
+12.2.2
+Exit: 0
+
+$ npm run typecheck
+Exit: 0
+
+$ npm run build
+Exit: 0
+
+$ npm test
+✔ reports the initialized project name, version and status (1.428063ms)
+✔ running the entry point prints the expected banner and exits (31.822427ms)
+✔ importing the entry point is silent and exits (24.47985ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.149912
+Exit: 0
+
+$ npm start
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ npm run dev
+Autonomous Life Framework
+Version: 0.1.0
+Status: Initialized
+Exit: 0
+Exact stdout and empty stderr verified.
+
+$ node --test dist/tests/smoke.test.js
+✔ reports the initialized project name, version and status (0.922936ms)
+✔ running the entry point prints the expected banner and exits (16.479536ms)
+✔ importing the entry point is silent and exits (12.192055ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.284722
+Exit: 0
+
+1A runtime gates passed.

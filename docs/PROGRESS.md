@@ -21,7 +21,7 @@ Node `v26.12.1`, npm `12.2.2`, Git `2.56.1`. After dependency installation, all 
 | `npm run dev` | Exit 0; same exact banner, empty stderr |
 | `node --test dist/tests/smoke.test.js` | Exit 0; the same 3 checks also passed against emitted JavaScript |
 
-Raw final runtime transcript (temporary): `/home/teo/.hermes/cache/scratch/agentteto-validation.iayCSpyD/validation.log`. Local baseline: `main`; use `git log -1 --oneline` in the project to identify the commit.
+Verified implementation baseline: `322de78105a93de4e1f20f0f08fa229379ee7b11` on `main`. See the [full 1A handoff](handoffs/1A.md) and [durable runtime transcript](handoffs/evidence/1A-validation.txt).
 
 ## Limits and stop gate
 
